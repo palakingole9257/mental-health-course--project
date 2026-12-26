@@ -127,7 +127,8 @@ async function requestFastApi<T>(
   }
 
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 8000);
+  const timeoutId = setTimeout(() => controller.abort(), 90000);
+  const token = localStorage.getItem('ms_token');
 
   try {
     const res = await fetch(`${baseUrl}${endpoint}`, {
@@ -135,6 +136,7 @@ async function requestFastApi<T>(
       signal: controller.signal,
       headers: {
         'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...(options.headers || {}),
       },
     });
@@ -144,7 +146,9 @@ async function requestFastApi<T>(
         res.status
       );
     }
-    return (await res.json()) as T;
+    const body = await res.json();
+    if (body?.token) localStorage.setItem('ms_token', body.token);
+    return body as T;
   } catch (err) {
     if (err instanceof ApiServiceError) throw err;
     if ((err as Error).name === 'AbortError') {
@@ -176,7 +180,7 @@ function generatePlaceholderReply(messageText: string, style: ChatConversation['
       timestamp: time,
       emotionTag: 'Crisis Support Active',
       isCrisis: true,
-      text: "I'm really sorry you are feeling this much pain right now. You deserve immediate, real human care—I can't replace a trained crisis counsellor, so please reach out right now to 988 (call or text) or your campus urgent care line. You don't have to carry this alone.",
+      text: "I'm really sorry you are feeling this much pain right now. You deserve immediate, real human care—I can't replace a trained crisis counsellor, so please reach out right now to Tele-MANAS on 14416 or your campus urgent care line. You don't have to carry this alone.",
       resourceCard: {
         title: 'Get Help Right Now',
         subtitle: '24/7 confidential hotlines & campus urgent care',
@@ -248,7 +252,8 @@ export const wellnessApi = {
       await delay(220);
       return loadLocalState();
     }
-    return requestFastApi<AppDataState>('/dashboard');
+    const server = await requestFastApi<AppDataState>('/dashboard');
+    return { ...server, centres: structuredClone(INITIAL_DEMO_DATA.centres) };
   },
 
   async login(email: string, _password: string): Promise<StudentProfile> {
@@ -390,6 +395,7 @@ export const wellnessApi = {
   },
 
   async toggleActivity(id: string): Promise<DailyActivity[]> {
+    if (!isDemoModeEnabled()) return requestFastApi<DailyActivity[]>(`/activities/${id}`, { method: 'PATCH' });
     const state = loadLocalState();
     const next = state.activities.map((a) => (a.id === id ? { ...a, completed: !a.completed } : a));
     if (isDemoModeEnabled()) {
@@ -404,6 +410,7 @@ export const wellnessApi = {
   },
 
   async deleteActivity(id: string): Promise<DailyActivity[]> {
+    if (!isDemoModeEnabled()) return requestFastApi<DailyActivity[]>(`/activities/${id}`, { method: 'DELETE' });
     const state = loadLocalState();
     const next = state.activities.filter((a) => a.id !== id);
     if (isDemoModeEnabled()) {
@@ -433,6 +440,7 @@ export const wellnessApi = {
   },
 
   async deleteJournalEntry(id: string): Promise<JournalEntry[]> {
+    if (!isDemoModeEnabled()) return requestFastApi<JournalEntry[]>(`/journal/${id}`, { method: 'DELETE' });
     const state = loadLocalState();
     const next = state.journal.filter((j) => j.id !== id);
     if (isDemoModeEnabled()) {
@@ -484,6 +492,7 @@ export const wellnessApi = {
   },
 
   async deleteConversation(id: string): Promise<ChatConversation[]> {
+    if (!isDemoModeEnabled()) return requestFastApi<ChatConversation[]>(`/chat/conversations/${id}`, { method: 'DELETE' });
     const state = loadLocalState();
     const next = state.conversations.filter((c) => c.id !== id);
     if (isDemoModeEnabled()) {

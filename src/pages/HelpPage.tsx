@@ -40,32 +40,32 @@ export function HelpPage({ onNavigate }: { onNavigate: (page: PageId) => void })
         <WarmCard className="bg-[#5E2108]/80 border-[#FE814B]/40 flex flex-col justify-between gap-4">
           <div>
             <Phone className="h-7 w-7 text-[#FFA57D]" />
-            <h2 className="mt-3 text-lg font-extrabold text-[#FFFFFF]">988 Suicide &amp; Crisis Lifeline</h2>
+            <h2 className="mt-3 text-lg font-extrabold text-[#FFFFFF]">Tele-MANAS (India)</h2>
             <p className="mt-1 text-sm text-[#FFD9C8]">
-              Call or text <strong>988</strong> anytime (US &amp; Canada). Free, confidential, 24/7 human support.
+              Call <strong>14416</strong> anytime. Free, confidential, 24/7 human support.
             </p>
           </div>
           <a
-            href="tel:988"
+            href="tel:14416"
             className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#FE814B] px-4 py-2 text-sm font-bold text-[#0B0B0B] hover:bg-[#FF9466]"
           >
-            Call 988
+            Call 14416
           </a>
         </WarmCard>
 
         <WarmCard className="bg-[#2B1F74]/75 border-[#9E8FF2]/35 flex flex-col justify-between gap-4">
           <div>
             <MessageSquare className="h-7 w-7 text-[#BDB2F7]" />
-            <h2 className="mt-3 text-lg font-extrabold text-[#FFFFFF]">Crisis Text Line</h2>
+            <h2 className="mt-3 text-lg font-extrabold text-[#FFFFFF]">Emergency</h2>
             <p className="mt-1 text-sm text-[#E5E0FF]">
-              Prefer typing? Text <strong>HOME to 741741</strong> to connect with a trained volunteer responder.
+              In immediate danger, call <strong>112</strong>.
             </p>
           </div>
           <a
-            href="sms:741741"
+            href="tel:112"
             className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#9E8FF2] px-4 py-2 text-sm font-bold text-[#0B0B0B] hover:bg-[#B2A5F6]"
           >
-            Text 741741
+            Call 112
           </a>
         </WarmCard>
 

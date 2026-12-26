@@ -37,9 +37,9 @@ export function AnalyticsPage({
         ? data.monthlyAnalytics
         : data.quarterAnalytics;
 
-  const avgMood = Math.round(series.reduce((s, p) => s + p.moodScore, 0) / series.length);
-  const avgSleep = (series.reduce((s, p) => s + p.sleepHours, 0) / series.length).toFixed(1);
-  const avgStress = (series.reduce((s, p) => s + p.stressLevel, 0) / series.length).toFixed(1);
+  const avgMood = Math.round(series.reduce((s, p) => s + p.moodScore, 0) / (series.length || 1));
+  const avgSleep = (series.reduce((s, p) => s + p.sleepHours, 0) / (series.length || 1)).toFixed(1);
+  const avgStress = (series.reduce((s, p) => s + p.stressLevel, 0) / (series.length || 1)).toFixed(1);
   const totalMindful = series.reduce((s, p) => s + p.mindfulMinutes, 0);
 
   const handleDownloadCsv = () => {

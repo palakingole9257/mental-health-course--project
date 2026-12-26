@@ -453,7 +453,7 @@ export function DashboardPage({
           <p className="text-xs font-semibold text-[#FFA57D]">Always Available</p>
           <h3 className="mt-1 text-base font-bold text-[#FFFFFF]">Need urgent support?</h3>
           <p className="mt-1 text-xs text-[#FFD9C8]">
-            Access 988 Lifeline, Crisis Text Line, and calm 5-4-3-2-1 grounding steps.
+            Access Tele-MANAS, emergency numbers, and calm 5-4-3-2-1 grounding steps.
           </p>
         </button>
       </div>

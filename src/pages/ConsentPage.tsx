@@ -130,7 +130,7 @@ export function ConsentPage({
             <p className="text-sm font-bold text-[#FFFFFF]">Non-Clinical Notice</p>
             <p className="mt-1 text-xs sm:text-sm text-[#B8B8B8]">
               Mindful Student is a self-care and screening companion, not a substitute for emergency
-              or professional medical care. If you are in immediate danger, call 988 or local emergency
+              or professional medical care. If you are in immediate danger, call Tele-MANAS (14416) or local emergency
               services.
             </p>
             {draft.acceptedAt && (

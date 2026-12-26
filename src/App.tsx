@@ -122,6 +122,7 @@ export default function App() {
 
   const handleAuthenticated = (profile: StudentProfile, isNewUser: boolean) => {
     setData((prev) => ({ ...prev, profile }));
+    loadWorkspace();
     navigate(isNewUser ? 'consent' : 'dashboard');
   };
 

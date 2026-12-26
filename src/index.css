@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Urbanist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Brand & Mood Palette matching Figma Reference */
+  --color-espresso-950: #050505;
+  --color-espresso-900: #0B0B0B;
+  --color-espresso-850: #0A0A0A;
+  --color-espresso-800: #161616;
+  --color-espresso-750: #1D1D1D;
+  --color-espresso-700: #262626;
+  --color-espresso-600: #333333;
+  --color-espresso-500: #686868;
+  --color-espresso-400: #2E2E2E;
+  --color-espresso-300: #9E9E9E;
+
+  --color-cream-50: #FFFFFF;
+  --color-cream-100: #F5F5F5;
+  --color-cream-200: #E5E5E5;
+  --color-cream-300: #B8B8B8;
+  --color-cream-400: #8E8E8E;
+
+  /* Serenity Green */
+  --color-serenity-300: #C5D49B;
+  --color-serenity-400: #9BB068;
+  --color-serenity-500: #879D54;
+  --color-serenity-600: #6A7E3C;
+  --color-serenity-700: #4B5B2A;
+  --color-serenity-800: #37431F;
+  --color-serenity-900: #283116;
+
+  /* Gentle Purple */
+  --color-gentle-300: #BDB2F7;
+  --color-gentle-400: #9E8FF2;
+  --color-gentle-500: #8574E0;
+  --color-gentle-600: #6453C4;
+  --color-gentle-700: #42339A;
+  --color-gentle-800: #2B1F74;
+  --color-gentle-900: #1B1252;
+
+  /* Empathy Orange */
+  --color-empathy-300: #FFA57D;
+  --color-empathy-400: #FE814B;
+  --color-empathy-500: #EB6A32;
+  --color-empathy-600: #C24D1D;
+  --color-empathy-700: #8A330F;
+  --color-empathy-800: #5E2108;
+  --color-empathy-900: #3F1504;
+
+  /* Sunburst Yellow (Happy Mood) */
+  --color-sunburst-300: #FFE082;
+  --color-sunburst-400: #FFCE54;
+  --color-sunburst-500: #E5B230;
+  --color-sunburst-700: #785B0A;
+  --color-sunburst-800: #543F06;
+
+  /* Soft organic shadows */
+  --shadow-soft-brown: 0 18px 42px -12px rgba(0, 0, 0, 0.55), 0 4px 12px -4px rgba(0, 0, 0, 0.35);
+  --shadow-card-sm: 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+  --shadow-glow-green: 0 12px 28px -6px rgba(155, 176, 104, 0.4);
+  --shadow-glow-orange: 0 12px 28px -6px rgba(254, 129, 75, 0.4);
+  --shadow-glow-purple: 0 12px 28px -6px rgba(158, 143, 242, 0.4);
+}
+
+@layer base {
+  html {
+    font-family: "Urbanist", ui-sans-serif, system-ui, sans-serif;
+    background-color: #0B0B0B;
+    color: #F5F5F5;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Urbanist", ui-sans-serif, system-ui, sans-serif;
+    background-color: #0B0B0B;
+    color: #F5F5F5;
+    overflow-x: hidden;
+  }
+
+  button, a, input, select, textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid #9BB068;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom warm scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #333333;
+}
+
+/* Curved dome wave helper */
+.hero-curve-bottom {
+  border-bottom-left-radius: 50% 28px;
+  border-bottom-right-radius: 50% 28px;
+}
+
+@media (min-width: 768px) {
+  .hero-curve-bottom {
+    border-bottom-left-radius: 50% 38px;
+    border-bottom-right-radius: 50% 38px;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
